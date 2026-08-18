@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chatmate"
+version = "0.1.0"
+description = "AI-powered Windows desktop chat assistant."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+authors = [
+    { name = "1314176" }
+]
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff==0.16.3",
+    "mypy==2.3.1",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = [
+    "packages/python/chatmate_core/src",
+    "apps/desktop/src",
+]
+include = ["chatmate_core*", "chatmate_desktop*"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = [
+    "packages/python/chatmate_core/src",
+    "apps/desktop/src",
+    "packages/python/chatmate_core/tests",
+    "apps/desktop/tests",
+]
+
+[tool.ruff.lint]
+ignore = ["UP009"]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
+show_error_codes = true
+pretty = true
+mypy_path = [
+    "packages/python/chatmate_core/src",
+    "apps/desktop/src",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "packages/python/chatmate_core/tests",
+    "apps/desktop/tests",
+]
+pythonpath = [
+    "packages/python/chatmate_core/src",
+    "apps/desktop/src",
+]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]

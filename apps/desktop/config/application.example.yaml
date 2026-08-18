@@ -1,0 +1,30 @@
+app:
+  environment: development
+  data_dir: "E:/ChatMateData"
+  log_level: INFO
+
+llm:
+  provider: deepseek
+  base_url: "https://api.deepseek.com"
+  realtime_model: "deepseek-v4-flash"
+  deep_model: "deepseek-v4-pro"
+  connect_timeout_seconds: 10
+  read_timeout_seconds: 60
+  max_retries: 2
+  max_concurrency: 2
+
+context:
+  max_input_tokens: 12000
+  recent_messages_min: 8
+  recent_messages_max: 30
+  memory_limit: 12
+  style_example_limit: 8
+
+privacy:
+  redact_before_api: true
+  privacy_preview_enabled: true
+  log_message_content: false
+
+generation:
+  candidate_count: 3
+  humanizer_rewrite_threshold: 65

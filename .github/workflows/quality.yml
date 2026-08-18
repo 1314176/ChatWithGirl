@@ -1,0 +1,63 @@
+# @Time: 2026/08/17 23:13
+# @Author: MrWu
+# @File: quality.yml
+# @Software: Codex
+
+name: 质量门禁
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Python 3.13 / Windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v7
+
+      - name: 配置 Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: 安装项目与开发依赖
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --group dev
+          python -m pip install --no-deps --editable .
+
+      - name: Ruff 检查
+        run: python -m ruff check apps packages
+
+      - name: Ruff 格式检查
+        run: python -m ruff format --check apps packages
+
+      - name: MyPy 类型检查
+        run: >-
+          python -m mypy
+          packages/python/chatmate_core/src
+          apps/desktop/src
+
+      - name: Pytest 与覆盖率检查
+        run: >-
+          python -m pytest
+          --cov=chatmate_core
+          --cov=chatmate_desktop
+          --cov-report=term-missing
+          --cov-fail-under=75
+
+      - name: 构建 Wheel 冒烟检查
+        run: python -m pip wheel . --no-deps --wheel-dir dist

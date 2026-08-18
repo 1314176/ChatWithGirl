@@ -1,0 +1,7 @@
+release: chatmate-prompt-2.0.0
+components:
+  system_core: system_core.v2.md
+  analyze_message: analyze_message.v2.md
+  generate_replies: generate_replies.v2.md
+  rewrite_human: rewrite_human.v2.md
+  memory_extract: memory_extract.v2.md
