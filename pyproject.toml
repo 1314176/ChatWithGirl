@@ -23,18 +23,18 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = [
-    "packages/python/chatmate_core/src",
+    "services/api/src",
     "apps/desktop/src",
 ]
-include = ["chatmate_core*", "chatmate_desktop*"]
+include = ["chatmate_api*", "chatmate_desktop*"]
 
 [tool.ruff]
 target-version = "py313"
 line-length = 100
 src = [
-    "packages/python/chatmate_core/src",
+    "services/api/src",
     "apps/desktop/src",
-    "packages/python/chatmate_core/tests",
+    "services/api/tests",
     "apps/desktop/tests",
 ]
 
@@ -61,17 +61,17 @@ warn_unused_configs = true
 show_error_codes = true
 pretty = true
 mypy_path = [
-    "packages/python/chatmate_core/src",
+    "services/api/src",
     "apps/desktop/src",
 ]
 
 [tool.pytest.ini_options]
 testpaths = [
-    "packages/python/chatmate_core/tests",
+    "services/api/tests",
     "apps/desktop/tests",
 ]
 pythonpath = [
-    "packages/python/chatmate_core/src",
+    "services/api/src",
     "apps/desktop/src",
 ]
 addopts = [

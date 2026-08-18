@@ -10,22 +10,21 @@ from collections.abc import Iterator
 from pathlib import Path
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[5]
-_CORE_PACKAGE_ROOT = (
-    _PROJECT_ROOT / "packages" / "python" / "chatmate_core" / "src" / "chatmate_core"
-)
+_API_PACKAGE_ROOT = _PROJECT_ROOT / "services" / "api" / "src" / "chatmate_api"
 _DESKTOP_PACKAGE_ROOT = _PROJECT_ROOT / "apps" / "desktop" / "src" / "chatmate_desktop"
 _PRIMARY_LAYERS = ("presentation", "application", "domain", "infrastructure")
 _LAYER_ROOTS = {
     "presentation": _DESKTOP_PACKAGE_ROOT / "presentation",
-    "application": _CORE_PACKAGE_ROOT / "application",
-    "domain": _CORE_PACKAGE_ROOT / "domain",
-    "infrastructure": _DESKTOP_PACKAGE_ROOT / "infrastructure",
+    "application": _API_PACKAGE_ROOT / "application",
+    "domain": _API_PACKAGE_ROOT / "domain",
+    "infrastructure": _API_PACKAGE_ROOT / "infrastructure",
 }
 _FORBIDDEN_IMPORTS = {
-    "presentation": ("chatmate_core.domain", "chatmate_desktop.infrastructure"),
-    "application": ("chatmate_desktop",),
+    "presentation": ("chatmate_api.domain", "chatmate_api.infrastructure"),
+    "application": ("chatmate_api.infrastructure", "chatmate_desktop"),
     "domain": (
-        "chatmate_core.application",
+        "chatmate_api.application",
+        "chatmate_api.infrastructure",
         "chatmate_desktop",
         "PySide6",
         "httpx",
@@ -52,7 +51,7 @@ def _collect_imports(path: Path) -> set[str]:
     return imports
 
 
-# 验证图片定义的四个主要分层包均真实存在。
+# 验证规划文档定义的四个主要分层包均真实存在。
 def test_primary_layer_packages_exist() -> None:
     missing_layers = [name for name in _PRIMARY_LAYERS if not _LAYER_ROOTS[name].is_dir()]
 

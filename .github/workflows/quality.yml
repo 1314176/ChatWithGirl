@@ -40,21 +40,21 @@ jobs:
           python -m pip install --no-deps --editable .
 
       - name: Ruff 检查
-        run: python -m ruff check apps packages
+        run: python -m ruff check apps services
 
       - name: Ruff 格式检查
-        run: python -m ruff format --check apps packages
+        run: python -m ruff format --check apps services
 
       - name: MyPy 类型检查
         run: >-
           python -m mypy
-          packages/python/chatmate_core/src
+          services/api/src
           apps/desktop/src
 
       - name: Pytest 与覆盖率检查
         run: >-
           python -m pytest
-          --cov=chatmate_core
+          --cov=chatmate_api
           --cov=chatmate_desktop
           --cov-report=term-missing
           --cov-fail-under=75

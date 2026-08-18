@@ -84,35 +84,30 @@ ChatMate/
 ├─ apps/
 │  ├─ desktop/
 │  │  ├─ src/chatmate_desktop/
-│  │  │  ├─ bootstrap/
-│  │  │  ├─ presentation/
-│  │  │  └─ infrastructure/
+│  │  │  └─ presentation/
 │  │  └─ tests/
 │  └─ android/
-│     ├─ app/
-│     └─ gradle/
 ├─ services/
 │  └─ api/
-│     ├─ src/
-│     └─ tests/
-├─ packages/
-│  └─ python/chatmate_core/
-│     ├─ src/chatmate_core/
+│     ├─ config/
+│     ├─ migrations/
+│     ├─ src/chatmate_api/
 │     │  ├─ application/
+│     │  ├─ bootstrap/
 │     │  ├─ domain/
+│     │  ├─ infrastructure/
 │     │  └─ shared/
 │     └─ tests/
 ├─ contracts/
 │  ├─ openapi/
 │  └─ schemas/
 ├─ prompts/
-├─ migrations/
 ├─ docs/
 ├─ scripts/
 └─ packaging/
 ```
 
-桌面端和未来 API 服务只能通过 `chatmate_core` 暴露的领域对象及应用端口复用业务能力，禁止跨应用目录直接导入实现细节。
+Windows 与 Android 客户端只通过 OpenAPI 契约调用 Backend，不直接导入 `chatmate_api` 内部实现；核心业务、Prompt 编排、Provider 和持久化能力统一放在 `services/api`。
 
 ## 5. 核心 Port 接口
 

@@ -17,7 +17,7 @@ Production V1：SQLite + SQLAlchemy 2.x + Alembic。
 
 1. Alembic migration history。
 2. SQLAlchemy persistence models。
-3. 本文档与 `migrations/schema_v2.sql` 仅作设计快照。
+3. 本文档与 `services/api/migrations/schema_v2.sql` 仅作设计快照。
 
 禁止生产环境使用“启动时 CREATE TABLE IF NOT EXISTS”代替 Migration。
 
