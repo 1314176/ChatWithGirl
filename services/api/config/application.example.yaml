@@ -1,12 +1,12 @@
 app:
   environment: development
-  data_dir: "E:/ChatWithGirlData"
+  data_dir: "data"
   log_level: INFO
 
 llm:
   provider: deepseek
   base_url: "https://api.deepseek.com"
-  realtime_model: "deepseek-v4-flash"
+  realtime_model: "deepseek-flash"
   deep_model: "deepseek-v4-pro"
   connect_timeout_seconds: 10
   read_timeout_seconds: 60
@@ -28,3 +28,4 @@ privacy:
 generation:
   candidate_count: 3
   humanizer_rewrite_threshold: 65
+  prompt_release: "chatwithgirl-prompt-2.2.0"

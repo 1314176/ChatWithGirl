@@ -7,10 +7,12 @@
 
 from pathlib import Path
 
-from sqlalchemy import URL, Engine, create_engine, event
+from sqlalchemy import URL, Connection, Engine, create_engine, event
 from sqlalchemy.engine.interfaces import DBAPIConnection
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import ConnectionPoolEntry
+
+DATABASE_FILENAME = "chatwithgirl.db"
 
 
 # 创建启用完整性约束和并发优化参数的 SQLite 引擎。
@@ -21,6 +23,7 @@ def create_sqlite_engine(database_path: Path, *, echo: bool = False) -> Engine:
         URL.create("sqlite+pysqlite", database=str(resolved_path)),
         connect_args={"check_same_thread": False, "timeout": 5.0},
         echo=echo,
+        hide_parameters=True,
     )
 
     # 为每个 SQLite 连接启用外键、WAL 和繁忙等待策略。
@@ -29,6 +32,7 @@ def create_sqlite_engine(database_path: Path, *, echo: bool = False) -> Engine:
         dbapi_connection: DBAPIConnection,
         _connection_record: ConnectionPoolEntry,
     ) -> None:
+        dbapi_connection.isolation_level = None
         cursor = dbapi_connection.cursor()
         try:
             cursor.execute("PRAGMA foreign_keys = ON")
@@ -37,6 +41,11 @@ def create_sqlite_engine(database_path: Path, *, echo: bool = False) -> Engine:
             cursor.execute("PRAGMA busy_timeout = 5000")
         finally:
             cursor.close()
+
+    # 让 SQLite 查询也进入事务，避免并发更新使用不一致的联系人状态。
+    @event.listens_for(engine, "begin")
+    def _begin_sqlite_transaction(connection: Connection) -> None:
+        connection.exec_driver_sql("BEGIN")
 
     return engine
 

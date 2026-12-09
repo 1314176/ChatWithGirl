@@ -11,6 +11,15 @@ from typing import Self
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
+from chatwithgirl_api.application.contacts.ports import (
+    ContactRepository,
+    MemoryRepository,
+    RelationshipSnapshotRepository,
+)
+from chatwithgirl_api.application.conversations.ports import (
+    ConversationRepository,
+    MessageRepository,
+)
 from chatwithgirl_api.infrastructure.persistence.repositories import (
     SqlAlchemyContactRepository,
     SqlAlchemyConversationRepository,
@@ -24,11 +33,11 @@ from chatwithgirl_api.shared.errors import ConflictError, PersistenceError
 class SqlAlchemyUnitOfWork:
     """为一次应用用例提供仓储集合和原子事务边界。"""
 
-    contacts: SqlAlchemyContactRepository
-    memories: SqlAlchemyMemoryRepository
-    relationship_snapshots: SqlAlchemyRelationshipSnapshotRepository
-    conversations: SqlAlchemyConversationRepository
-    messages: SqlAlchemyMessageRepository
+    contacts: ContactRepository
+    memories: MemoryRepository
+    relationship_snapshots: RelationshipSnapshotRepository
+    conversations: ConversationRepository
+    messages: MessageRepository
 
     # 保存会话工厂并等待进入事务上下文。
     def __init__(self, session_factory: sessionmaker[Session]) -> None:
@@ -47,14 +56,14 @@ class SqlAlchemyUnitOfWork:
         self.messages = SqlAlchemyMessageRepository(self._session)
         return self
 
-    # 回滚未提交变更并确保数据库会话始终关闭。
+    # 回滚未提交变更、关闭数据库会话并转换事务内的数据库异常。
     def __exit__(
         self,
         exc_type: type[BaseException] | None,
         exc_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        del exc_type, exc_value, traceback
+        del exc_type, traceback
         session = self._session
         if session is None:
             return
@@ -63,6 +72,10 @@ class SqlAlchemyUnitOfWork:
         finally:
             session.close()
             self._session = None
+        if isinstance(exc_value, SQLAlchemyError):
+            raise PersistenceError(
+                internal_message=f"数据库操作失败：{type(exc_value).__name__}"
+            ) from exc_value
 
     # 获取已进入上下文的数据库会话。
     def _require_session(self) -> Session:

@@ -22,6 +22,11 @@ QLabel#appTitle {
     font-weight: bold;
 }
 
+QLabel#appVersion {
+    background-color: transparent;
+    font-size: 12px;
+}
+
 QLabel#backendStatus {
     background-color: transparent;
     font-size: 12px;
@@ -262,6 +267,7 @@ QMainWindow[theme="dark"] QLabel#backendStatus {
     color: #A6E3A1;
 }
 
+QMainWindow[theme="dark"] QLabel#appVersion,
 QMainWindow[theme="dark"] QLabel#promptVersion,
 QMainWindow[theme="dark"] QLabel#themeLabel,
 QMainWindow[theme="dark"] QLabel#stageLabel,
@@ -381,6 +387,7 @@ QMainWindow[theme="warm"] QLabel#backendStatus {
     color: #2F745B;
 }
 
+QMainWindow[theme="warm"] QLabel#appVersion,
 QMainWindow[theme="warm"] QLabel#promptVersion,
 QMainWindow[theme="warm"] QLabel#themeLabel,
 QMainWindow[theme="warm"] QLabel#stageLabel,

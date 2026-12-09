@@ -12,6 +12,7 @@ from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import QApplication, QComboBox, QLabel, QWidget
 
 from chatwithgirl_desktop.main import ChatWithGirlMainWindow
+from chatwithgirl_version import __version__
 
 
 # 创建使用离屏平台的 Qt 应用测试上下文。
@@ -25,12 +26,13 @@ def qt_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[QApplication]:
     yield application
 
 
-# 验证右上角主题切换会更新外部 QSS 主题并保留用户操作状态。
+# 验证窗口使用统一版本，主题切换更新外观并保留操作状态。
 def test_theme_switch_preserves_user_state(qt_app: QApplication) -> None:
     window = ChatWithGirlMainWindow()
     window.show()
     qt_app.processEvents()
     try:
+        assert window.windowTitle() == f"ChatWithGirl AI Copilot v{__version__} (Windows Desktop)"
         selector = window.findChild(QComboBox, "themeSelector")
         assert selector is not None
         assert selector.currentText() == "深色主题"

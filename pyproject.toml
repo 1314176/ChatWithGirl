@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chatwithgirl"
-version = "0.1.0"
+dynamic = ["version"]
 description = "AI-powered Windows desktop chat assistant."
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
@@ -36,11 +36,16 @@ dev = [
 where = [
     "services/api/src",
     "apps/desktop/src",
+    "shared/src",
 ]
-include = ["chatwithgirl_api*", "chatwithgirl_desktop*"]
+include = ["chatwithgirl_api*", "chatwithgirl_desktop*", "chatwithgirl_version"]
+
+[tool.setuptools.dynamic]
+version = { attr = "chatwithgirl_version.__version__" }
 
 [tool.setuptools.package-data]
 chatwithgirl_desktop = ["presentation/*.qss"]
+chatwithgirl_api = ["infrastructure/llm/prompt_releases.toml"]
 
 [tool.ruff]
 target-version = "py313"
@@ -48,6 +53,7 @@ line-length = 100
 src = [
     "services/api/src",
     "apps/desktop/src",
+    "shared/src",
     "services/api/tests",
     "apps/desktop/tests",
 ]
@@ -77,6 +83,7 @@ pretty = true
 mypy_path = [
     "services/api/src",
     "apps/desktop/src",
+    "shared/src",
 ]
 
 [tool.pytest.ini_options]
@@ -87,6 +94,7 @@ testpaths = [
 pythonpath = [
     "services/api/src",
     "apps/desktop/src",
+    "shared/src",
 ]
 addopts = [
     "-ra",

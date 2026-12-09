@@ -6,6 +6,7 @@
 
 
 from collections.abc import Sequence
+from datetime import datetime
 from typing import Protocol, runtime_checkable
 from uuid import UUID
 
@@ -51,15 +52,24 @@ class MessageRepository(Protocol):  # pragma: no cover - Protocol 仅定义适�
         """登记一次原子导入产生的消息集合。"""
         ...  # pragma: no cover - Protocol 仅定义适配器契约
 
-    # 查询会话最近消息并限制返回数量。
+    # 查询会话最近消息，可限制返回数量和消息时间范围。
     def list_recent(
         self,
         contact_id: UUID,
         conversation_id: UUID,
         *,
         limit: int,
+        since: datetime | None = None,
+        before: datetime | None = None,
     ) -> Sequence[Message]:
         """按时间正序返回最近一段消息。"""
+        ...  # pragma: no cover - Protocol 仅定义适配器契约
+
+    # 批量读取当前会话中已经导入的消息，供重试时比对原始内容。
+    def find_imported(
+        self, contact_id: UUID, conversation_id: UUID, raw_hashes: Sequence[str]
+    ) -> dict[str, Message]:
+        """以导入哈希为键返回当前联系人及会话下的消息。"""
         ...  # pragma: no cover - Protocol 仅定义适配器契约
 
     # 在当前会话作用域内检查原始消息哈希是否存在。

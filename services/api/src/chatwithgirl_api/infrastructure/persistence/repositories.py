@@ -29,6 +29,7 @@ from chatwithgirl_api.infrastructure.persistence.models import (
     ConversationModel,
     MessageModel,
     RelationshipSnapshotModel,
+    UtcDateTime,
 )
 from chatwithgirl_api.shared.errors import (
     ConflictError,
@@ -351,27 +352,49 @@ class SqlAlchemyMessageRepository:
                 )
             )
 
-    # 按时间正序返回会话最近一段消息。
+    # 按时间正序返回指定时间范围内最近的一段会话消息。
     def list_recent(
         self,
         contact_id: UUID,
         conversation_id: UUID,
         *,
         limit: int,
+        since: datetime | None = None,
+        before: datetime | None = None,
     ) -> Sequence[Message]:
         _require_positive_limit(limit)
         conversation = _require_conversation_model(self._session, contact_id, conversation_id)
-        message_time = func.coalesce(MessageModel.sent_at, MessageModel.created_at)
-        rows = list(
-            self._session.scalars(
-                select(MessageModel)
-                .where(MessageModel.conversation_id == conversation.id)
-                .order_by(message_time.desc(), MessageModel.id.desc())
-                .limit(limit)
-            )
+        message_time = func.coalesce(
+            MessageModel.sent_at, MessageModel.created_at, type_=UtcDateTime()
         )
+        statement = select(MessageModel).where(MessageModel.conversation_id == conversation.id)
+        if since is not None:
+            statement = statement.where(message_time >= since)
+        if before is not None:
+            statement = statement.where(message_time < before)
+        statement = statement.order_by(message_time.desc(), MessageModel.id.desc()).limit(limit)
+        rows = list(self._session.scalars(statement))
         rows.reverse()
         return [_message_to_domain(row, contact_id, conversation_id) for row in rows]
+
+    # 仅在目标联系人和会话内查询已经保存的导入标识。
+    def find_imported(
+        self, contact_id: UUID, conversation_id: UUID, raw_hashes: Sequence[str]
+    ) -> dict[str, Message]:
+        if not raw_hashes:
+            return {}
+        conversation = _require_conversation_model(self._session, contact_id, conversation_id)
+        rows = self._session.scalars(
+            select(MessageModel).where(
+                MessageModel.conversation_id == conversation.id,
+                MessageModel.raw_hash.in_(raw_hashes),
+            )
+        )
+        return {
+            row.raw_hash: _message_to_domain(row, contact_id, conversation_id)
+            for row in rows
+            if row.raw_hash is not None
+        }
 
     # 检查会话内是否已经存在指定导入哈希。
     def has_raw_hash(self, contact_id: UUID, conversation_id: UUID, raw_hash: str) -> bool:

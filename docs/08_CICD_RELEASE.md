@@ -33,13 +33,9 @@ SemVer：
 MAJOR.MINOR.PATCH
 ```
 
-示例：
+开发版本从 `0.0.1` 起，每次交付将第三段数字加一，依次为 `0.0.2`、`0.0.3` 等。每次开发交付同步更新统一版本与 `CHANGELOG.md`。
 
-- `0.1.0` 内部原型。
-- `0.9.0` Beta。
-- `1.0.0` 首个正式发布。
-
-应用版本、Prompt Release、DB Migration Revision 分开管理。
+安装包、后端 OpenAPI 和桌面窗口从 `shared/src/chatwithgirl_version/__init__.py` 读取同一版本。Prompt Release 和 DB Migration Revision 各自管理。
 
 ## 4. Packaging
 

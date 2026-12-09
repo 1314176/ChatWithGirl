@@ -26,7 +26,7 @@ from chatwithgirl_api.infrastructure.persistence.database import (
     create_sqlite_engine,
 )
 from chatwithgirl_api.infrastructure.persistence.unit_of_work import SqlAlchemyUnitOfWork
-from chatwithgirl_api.shared.errors import ConflictError
+from chatwithgirl_api.shared.errors import ConflictError, PersistenceError
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[5]
 _MIGRATIONS_ROOT = _PROJECT_ROOT / "services" / "api" / "migrations"
@@ -256,6 +256,36 @@ def test_unit_of_work_rollback_and_integrity_error(persistence: PersistenceConte
         unit_of_work.contacts.add(duplicate_contact)
         with pytest.raises(ConflictError, match="IntegrityError"):
             unit_of_work.commit()
+
+
+# 验证并发软删除后，旧事务无法提交会覆盖删除状态的档案更新。
+def test_stale_contact_update_cannot_undo_deletion(persistence: PersistenceContext) -> None:
+    _engine, session_factory, _database_path = persistence
+    contact = Contact.create(public_id=uuid4(), display_name="甲", now=_NOW)
+    with SqlAlchemyUnitOfWork(session_factory) as setup:
+        setup.contacts.add(contact)
+        setup.commit()
+
+    with SqlAlchemyUnitOfWork(session_factory) as stale:
+        stale_contact = stale.contacts.get(contact.public_id)
+        assert stale_contact is not None
+        with SqlAlchemyUnitOfWork(session_factory) as deleting:
+            deleted_contact = deleting.contacts.get(contact.public_id)
+            assert deleted_contact is not None
+            deleted_contact.mark_for_deletion(now=_NOW + timedelta(seconds=1))
+            deleting.contacts.save(deleted_contact)
+            deleting.commit()
+
+        stale_contact.update_profile(
+            display_name="旧事务的更新", alias=None, notes="", now=_NOW + timedelta(seconds=2)
+        )
+        stale.contacts.save(stale_contact)
+        with pytest.raises(PersistenceError):
+            stale.commit()
+
+    with SqlAlchemyUnitOfWork(session_factory) as verification:
+        persisted = verification.contacts.get(contact.public_id, include_deleted=True)
+        assert persisted == deleted_contact
 
 
 # 验证联系人作用域可以阻止跨联系人读取会话。

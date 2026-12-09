@@ -13,6 +13,7 @@ from starlette.testclient import TestClient
 from chatwithgirl_api.bootstrap.app import create_app
 from chatwithgirl_api.bootstrap.config import load_settings
 from chatwithgirl_api.shared.errors import NotFoundError
+from chatwithgirl_version import __version__
 
 _SETTINGS = load_settings(environ={})
 _APP = create_app(settings=_SETTINGS)
@@ -67,13 +68,13 @@ def test_app_factory_uses_explicit_settings() -> None:
     assert _APP.state.settings is _SETTINGS
 
 
-# 验证 OpenAPI 公开健康检查且不暴露测试专用路由。
+# 验证 OpenAPI 使用统一版本、公开健康检查并隐藏测试路由。
 def test_openapi_contains_public_health_contract() -> None:
     with TestClient(_APP) as client:
         document = client.get("/openapi.json").json()
 
     assert document["info"]["title"] == "ChatWithGirl Backend API"
-    assert document["info"]["version"] == "0.1.0"
+    assert document["info"]["version"] == __version__
     assert "/health" in document["paths"]
     assert "/test/errors/not-found" not in document["paths"]
 

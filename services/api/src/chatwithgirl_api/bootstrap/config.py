@@ -7,7 +7,7 @@
 
 import os
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -38,6 +38,7 @@ _ENVIRONMENT_BINDINGS = {
     "CHATWITHGIRL_PRIVACY_PREVIEW_ENABLED": ("privacy", "privacy_preview_enabled"),
     "CHATWITHGIRL_PRIVACY_LOG_MESSAGE_CONTENT": ("privacy", "log_message_content"),
     "CHATWITHGIRL_GENERATION_CANDIDATE_COUNT": ("generation", "candidate_count"),
+    "CHATWITHGIRL_GENERATION_PROMPT_RELEASE": ("generation", "prompt_release"),
     "CHATWITHGIRL_GENERATION_HUMANIZER_REWRITE_THRESHOLD": (
         "generation",
         "humanizer_rewrite_threshold",
@@ -56,7 +57,7 @@ class AppSettings:
 
 @dataclass(frozen=True, slots=True)
 class LlmSettings:
-    """LLM Provider 的非敏感运行配置。"""
+    """LLM Provider 配置，API Key 只从环境读取且不参与对象展示。"""
 
     provider: str
     base_url: str
@@ -66,6 +67,7 @@ class LlmSettings:
     read_timeout_seconds: int
     max_retries: int
     max_concurrency: int
+    api_key: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,10 +92,11 @@ class PrivacySettings:
 
 @dataclass(frozen=True, slots=True)
 class GenerationSettings:
-    """候选生成和本地改写阈值配置。"""
+    """候选生成、提示词和本地改写阈值配置。"""
 
     candidate_count: int
     humanizer_rewrite_threshold: int
+    prompt_release: str = "chatwithgirl-prompt-2.2.0"
 
 
 @dataclass(frozen=True, slots=True)
@@ -181,7 +184,14 @@ def _in_range(value: int, key: str, minimum: int, maximum: int) -> int:
 def _as_http_url(value: object, key: str) -> str:
     url = _as_string(value, key)
     parsed_url = urlparse(url)
-    if parsed_url.scheme in {"http", "https"} and parsed_url.netloc:
+    if (
+        parsed_url.scheme in {"http", "https"}
+        and parsed_url.hostname
+        and parsed_url.username is None
+        and parsed_url.password is None
+        and not parsed_url.query
+        and not parsed_url.fragment
+    ):
         return url.rstrip("/")
     raise ConfigurationError(internal_message=f"配置项 {key} 必须是有效的 HTTP(S) 地址。")
 
@@ -197,7 +207,7 @@ def _load_app_settings(sources: tuple[ConfigSource, ...]) -> AppSettings:
             internal_message="配置项 app.environment 仅支持 development、test 或 production。"
         )
     data_dir_value = _as_string(
-        _get_value(sources, "app", "data_dir", "E:/ChatWithGirlData"),
+        _get_value(sources, "app", "data_dir", "data"),
         "app.data_dir",
     )
     log_level = _as_string(
@@ -210,15 +220,18 @@ def _load_app_settings(sources: tuple[ConfigSource, ...]) -> AppSettings:
 
 
 # 构造并校验 LLM Provider 的非敏感配置。
-def _load_llm_settings(sources: tuple[ConfigSource, ...]) -> LlmSettings:
+def _load_llm_settings(sources: tuple[ConfigSource, ...], *, api_key: str | None) -> LlmSettings:
+    provider = _as_string(_get_value(sources, "llm", "provider", "deepseek"), "llm.provider")
+    if provider not in {"deepseek", "fake"}:
+        raise ConfigurationError(internal_message="配置项 llm.provider 仅支持 deepseek 或 fake。")
     return LlmSettings(
-        provider=_as_string(_get_value(sources, "llm", "provider", "deepseek"), "llm.provider"),
+        provider=provider,
         base_url=_as_http_url(
             _get_value(sources, "llm", "base_url", "https://api.deepseek.com"),
             "llm.base_url",
         ),
         realtime_model=_as_string(
-            _get_value(sources, "llm", "realtime_model", "deepseek-v4-flash"),
+            _get_value(sources, "llm", "realtime_model", "deepseek-flash"),
             "llm.realtime_model",
         ),
         deep_model=_as_string(
@@ -258,6 +271,7 @@ def _load_llm_settings(sources: tuple[ConfigSource, ...]) -> LlmSettings:
             1,
             16,
         ),
+        api_key=api_key,
     )
 
 
@@ -335,9 +349,13 @@ def _load_privacy_settings(sources: tuple[ConfigSource, ...]) -> PrivacySettings
     )
 
 
-# 构造候选生成数量和本地改写阈值配置。
+# 读取候选数量、提示词版本和本地改写阈值。
 def _load_generation_settings(sources: tuple[ConfigSource, ...]) -> GenerationSettings:
     return GenerationSettings(
+        prompt_release=_as_string(
+            _get_value(sources, "generation", "prompt_release", "chatwithgirl-prompt-2.2.0"),
+            "generation.prompt_release",
+        ),
         candidate_count=_in_range(
             _as_integer(
                 _get_value(sources, "generation", "candidate_count", 3),
@@ -368,7 +386,10 @@ def load_settings(
     overrides: ConfigSource | None = None,
 ) -> Settings:
     """合并所有非敏感配置源并返回不可变的已校验配置。"""
-    environment_source = _build_environment_source(os.environ if environ is None else environ)
+    environment_values = os.environ if environ is None else environ
+    environment_source = _build_environment_source(environment_values)
+    api_key_value = environment_values.get("CHATWITHGIRL_LLM_API_KEY")
+    api_key = api_key_value.strip() or None if api_key_value is not None else None
     sources = (
         application_values or {},
         user_values or {},
@@ -377,7 +398,7 @@ def load_settings(
     )
     return Settings(
         app=_load_app_settings(sources),
-        llm=_load_llm_settings(sources),
+        llm=_load_llm_settings(sources, api_key=api_key),
         context=_load_context_settings(sources),
         privacy=_load_privacy_settings(sources),
         generation=_load_generation_settings(sources),

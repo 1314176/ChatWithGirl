@@ -40,16 +40,17 @@ jobs:
           python -m pip install --no-deps --editable .
 
       - name: Ruff 检查
-        run: python -m ruff check apps services
+        run: python -m ruff check apps services shared
 
       - name: Ruff 格式检查
-        run: python -m ruff format --check apps services
+        run: python -m ruff format --check apps services shared
 
       - name: MyPy 类型检查
         run: >-
           python -m mypy
           services/api/src
           apps/desktop/src
+          shared/src
 
       - name: Pytest 与覆盖率检查
         run: >-

@@ -8,16 +8,29 @@
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config, event, pool
+from sqlalchemy import URL, engine_from_config, event, pool
 from sqlalchemy.engine.interfaces import DBAPIConnection
 from sqlalchemy.pool import ConnectionPoolEntry
 
+from chatwithgirl_api.bootstrap.config import load_settings
+from chatwithgirl_api.infrastructure.persistence.database import DATABASE_FILENAME
 from chatwithgirl_api.infrastructure.persistence.models import Base
 
 config = context.config
 if config.config_file_name is not None and config.get_section("loggers") is not None:
     fileConfig(config.config_file_name)
 target_metadata = Base.metadata
+
+
+# 复用 Backend 的数据库路径，同时保留测试或部署显式指定的 Alembic URL。
+def _configure_database_url(*, create_directory: bool) -> None:
+    if config.get_main_option("sqlalchemy.url"):
+        return
+    database_path = (load_settings().app.data_dir / DATABASE_FILENAME).expanduser().resolve()
+    if create_directory:
+        database_path.parent.mkdir(parents=True, exist_ok=True)
+    url = URL.create("sqlite+pysqlite", database=str(database_path))
+    config.set_main_option("sqlalchemy.url", url.render_as_string().replace("%", "%%"))
 
 
 # 为迁移连接启用 SQLite 外键和并发相关参数。
@@ -69,6 +82,8 @@ def run_migrations_online() -> None:
 
 
 if context.is_offline_mode():
+    _configure_database_url(create_directory=False)
     run_migrations_offline()
 else:
+    _configure_database_url(create_directory=True)
     run_migrations_online()

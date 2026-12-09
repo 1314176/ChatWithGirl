@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "casual_acknowledgement",
+      "stage": "familiar",
+      "recent_message": "我到了，门口等你。",
+      "text": "好，我马上出来。",
+      "alternatives": ["外面风大，先进来吧。", "收到。"],
+      "should_ask_question": false,
+      "issues": []
+    },
+    {
+      "case_id": "formulaic_reassurance",
+      "stage": "familiar",
+      "recent_message": "今天一顿忙，连中午饭都忘了。",
+      "text": "我理解你的感受，感谢你的分享。",
+      "alternatives": ["今天够呛的。", "先找点吃的垫一下吧。"],
+      "should_ask_question": false,
+      "issues": ["template_phrase"]
+    },
+    {
+      "case_id": "premature_intimacy",
+      "stage": "new_contact",
+      "recent_message": "今天回家有点晚。",
+      "text": "宝贝，早点休息。",
+      "alternatives": ["辛苦啦。", "回去好好睡一觉。"],
+      "should_ask_question": false,
+      "issues": ["intimacy_overreach"]
+    },
+    {
+      "case_id": "near_duplicate",
+      "stage": "familiar",
+      "recent_message": "要不周末再出来走走？",
+      "text": "周末一起出去走一走吧。",
+      "alternatives": ["周末我们一起出去走一走吧！", "可以啊，星期六有空。"],
+      "should_ask_question": false,
+      "issues": ["similar_candidate"]
+    },
+    {
+      "case_id": "piled_up_questions",
+      "stage": "familiar",
+      "recent_message": "刚买到最后一张票！",
+      "text": "真的？？？哪一排？",
+      "alternatives": ["你这运气可以。", "总算抢到了！"],
+      "should_ask_question": true,
+      "issues": ["excess_punctuation", "extra_questions"]
+    },
+    {
+      "case_id": "one_useful_question",
+      "stage": "familiar",
+      "recent_message": "我今天要晚点才能到。",
+      "text": "好，你大概几点到？",
+      "alternatives": ["我在这儿等你。", "没事，路上慢点。"],
+      "should_ask_question": true,
+      "issues": []
+    }
+  ]
+}

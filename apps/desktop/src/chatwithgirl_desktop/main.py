@@ -28,6 +28,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from chatwithgirl_version import __version__
+
 _THEME_KEYS = {
     "深色主题": "dark",
     "温暖主题": "warm",
@@ -128,7 +130,7 @@ class ChatWithGirlMainWindow(QMainWindow):
         self._theme_stylesheet = _load_theme_stylesheet()
         self.setObjectName("mainWindow")
         self.setProperty("theme", _THEME_KEYS[self._theme_name])
-        self.setWindowTitle("ChatWithGirl AI Copilot v2.1 (Windows Desktop)")
+        self.setWindowTitle(f"ChatWithGirl AI Copilot v{__version__} (Windows Desktop)")
         self.resize(1280, 800)
         self._init_ui()
         self.setStyleSheet(self._theme_stylesheet)
@@ -175,7 +177,7 @@ class ChatWithGirlMainWindow(QMainWindow):
 
         root_layout.addWidget(splitter)
 
-    # 创建顶部导航与服务连接状态栏
+    # 创建显示应用版本和服务连接状态的顶部导航栏。
     def _create_top_bar(self) -> QWidget:
         bar = QFrame()
         bar.setObjectName("topBar")
@@ -186,6 +188,9 @@ class ChatWithGirlMainWindow(QMainWindow):
 
         title = QLabel(" ChatWithGirl 聊天辅助")
         title.setObjectName("appTitle")
+
+        app_version = QLabel(f"v{__version__}")
+        app_version.setObjectName("appVersion")
 
         status_tag = QLabel("● Backend: Connected (127.0.0.1:8000)")
         status_tag.setObjectName("backendStatus")
@@ -206,6 +211,7 @@ class ChatWithGirlMainWindow(QMainWindow):
         self.theme_selector.currentTextChanged.connect(self._change_theme)
 
         layout.addWidget(title)
+        layout.addWidget(app_version)
         layout.addWidget(status_tag)
         layout.addWidget(prompt_ver)
         layout.addStretch()
