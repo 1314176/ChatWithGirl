@@ -1,4 +1,4 @@
-release: chatmate-prompt-2.0.0
+release: chatwithgirl-prompt-2.0.0
 components:
   system_core: system_core.v2.md
   analyze_message: analyze_message.v2.md

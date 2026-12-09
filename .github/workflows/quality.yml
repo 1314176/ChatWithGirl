@@ -54,8 +54,8 @@ jobs:
       - name: Pytest 与覆盖率检查
         run: >-
           python -m pytest
-          --cov=chatmate_api
-          --cov=chatmate_desktop
+          --cov=chatwithgirl_api
+          --cov=chatwithgirl_desktop
           --cov-report=term-missing
           --cov-fail-under=75
 

@@ -5,7 +5,7 @@
 # @Software: Codex
 
 
-from chatmate_api.shared.errors import ProviderTimeoutError
+from chatwithgirl_api.shared.errors import ProviderTimeoutError
 
 
 # 验证安全错误详情不会暴露内部诊断文本。

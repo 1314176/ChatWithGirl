@@ -1,4 +1,4 @@
-# ChatMate 可观测性设计 v2.0
+# ChatWithGirl 可观测性设计 v2.0
 
 ## 1. 目标
 

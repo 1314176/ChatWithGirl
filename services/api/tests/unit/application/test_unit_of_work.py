@@ -7,7 +7,7 @@
 
 from types import TracebackType
 
-from chatmate_api.application.unit_of_work import UnitOfWork
+from chatwithgirl_api.application.unit_of_work import UnitOfWork
 
 
 class _FakeUnitOfWork:

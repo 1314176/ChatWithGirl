@@ -10,13 +10,13 @@ from uuid import UUID
 
 import pytest
 
-from chatmate_api.domain.conversations.entities import (
+from chatwithgirl_api.domain.conversations.entities import (
     Conversation,
     ConversationSource,
     Message,
     SenderType,
 )
-from chatmate_api.shared.errors import ConflictError, ValidationError
+from chatwithgirl_api.shared.errors import ConflictError, ValidationError
 
 _CONTACT_ID = UUID("12345678-1234-5678-1234-567812345678")
 _OTHER_CONTACT_ID = UUID("87654321-4321-8765-4321-876543218765")

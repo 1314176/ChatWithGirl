@@ -4,7 +4,7 @@ Status: Accepted
 
 ## Context
 
-ChatMate 当前是单用户 Windows 桌面应用，数据在本地 SQLite，主要外部依赖是 LLM API。
+ChatWithGirl 当前是单用户 Windows 桌面应用，数据在本地 SQLite，主要外部依赖是 LLM API。
 
 ## Decision
 

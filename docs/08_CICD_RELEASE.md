@@ -1,4 +1,4 @@
-# ChatMate CI/CD 与发布设计 v2.0
+# ChatWithGirl CI/CD 与发布设计 v2.0
 
 ## 1. Branch Strategy
 
@@ -64,7 +64,7 @@ Release artifact
 每次 release 输出：
 
 ```text
-ChatMate-Setup-x.y.z.exe
+ChatWithGirl-Setup-x.y.z.exe
 checksums.txt
 CHANGELOG.md
 SBOM(optional but recommended)
@@ -104,9 +104,9 @@ production
 桌面应用没有传统服务器 staging，但可以通过独立数据目录和配置模拟：
 
 ```text
-ChatMateData/dev
-ChatMateData/test
-ChatMateData/prod
+ChatWithGirlData/dev
+ChatWithGirlData/test
+ChatWithGirlData/prod
 ```
 
 ## 9. Release Checklist

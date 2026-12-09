@@ -1,4 +1,4 @@
-# ChatMate 数据库设计 v2.0
+# ChatWithGirl 数据库设计 v2.0
 
 ## 1. 技术选型
 
@@ -20,6 +20,10 @@ Production V1：SQLite + SQLAlchemy 2.x + Alembic。
 3. 本文档与 `services/api/migrations/schema_v2.sql` 仅作设计快照。
 
 禁止生产环境使用“启动时 CREATE TABLE IF NOT EXISTS”代替 Migration。
+
+当前首个迁移已实现 `contacts`、`conversations`、`messages`、`contact_memories` 和
+`relationship_snapshots`。其余设计快照中的表随对应业务模块里程碑通过后续迁移加入，
+不提前创建尚无领域模型和仓储契约的结构。
 
 ## 3. 数据域
 

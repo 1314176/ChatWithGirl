@@ -1,4 +1,4 @@
-# ChatMate UI/UX 规范 v2.0
+# ChatWithGirl UI/UX 规范 v2.0
 
 ## 1. 信息架构
 
@@ -22,7 +22,7 @@ Main Shell
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ ChatMate   v2.0                                  DeepSeek ●       ⚙ Settings │
+│ ChatWithGirl   v2.0                                  DeepSeek ●       ⚙ Settings │
 ├───────────────┬───────────────────────────────────────┬──────────────────────┤
 │ Contacts      │ Conversation                          │ Context              │
 │               │                                       │                      │

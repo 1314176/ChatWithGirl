@@ -10,8 +10,8 @@ from uuid import UUID
 
 import pytest
 
-from chatmate_api.domain.contacts.memories import ContactMemory, MemoryStatus, MemoryType
-from chatmate_api.shared.errors import ConflictError, ValidationError
+from chatwithgirl_api.domain.contacts.memories import ContactMemory, MemoryStatus, MemoryType
+from chatwithgirl_api.shared.errors import ConflictError, ValidationError
 
 _CONTACT_ID = UUID("12345678-1234-5678-1234-567812345678")
 _MEMORY_ID = UUID("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee")

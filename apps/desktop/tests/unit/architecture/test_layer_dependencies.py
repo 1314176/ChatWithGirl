@@ -10,27 +10,36 @@ from collections.abc import Iterator
 from pathlib import Path
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[5]
-_API_PACKAGE_ROOT = _PROJECT_ROOT / "services" / "api" / "src" / "chatmate_api"
-_DESKTOP_PACKAGE_ROOT = _PROJECT_ROOT / "apps" / "desktop" / "src" / "chatmate_desktop"
-_PRIMARY_LAYERS = ("presentation", "application", "domain", "infrastructure")
+_API_PACKAGE_ROOT = _PROJECT_ROOT / "services" / "api" / "src" / "chatwithgirl_api"
+_DESKTOP_PACKAGE_ROOT = _PROJECT_ROOT / "apps" / "desktop" / "src" / "chatwithgirl_desktop"
 _LAYER_ROOTS = {
-    "presentation": _DESKTOP_PACKAGE_ROOT / "presentation",
+    "desktop_presentation": _DESKTOP_PACKAGE_ROOT / "presentation",
+    "api_presentation": _API_PACKAGE_ROOT / "presentation",
     "application": _API_PACKAGE_ROOT / "application",
     "domain": _API_PACKAGE_ROOT / "domain",
     "infrastructure": _API_PACKAGE_ROOT / "infrastructure",
 }
 _FORBIDDEN_IMPORTS = {
-    "presentation": ("chatmate_api.domain", "chatmate_api.infrastructure"),
-    "application": ("chatmate_api.infrastructure", "chatmate_desktop"),
+    "desktop_presentation": ("chatwithgirl_api",),
+    "api_presentation": (
+        "chatwithgirl_api.domain",
+        "chatwithgirl_api.infrastructure",
+        "chatwithgirl_desktop",
+    ),
+    "application": (
+        "chatwithgirl_api.infrastructure",
+        "chatwithgirl_api.presentation",
+        "chatwithgirl_desktop",
+    ),
     "domain": (
-        "chatmate_api.application",
-        "chatmate_api.infrastructure",
-        "chatmate_desktop",
+        "chatwithgirl_api.application",
+        "chatwithgirl_api.infrastructure",
+        "chatwithgirl_desktop",
         "PySide6",
         "httpx",
         "sqlalchemy",
     ),
-    "infrastructure": ("chatmate_desktop.presentation",),
+    "infrastructure": ("chatwithgirl_api.presentation", "chatwithgirl_desktop"),
 }
 
 
@@ -53,7 +62,9 @@ def _collect_imports(path: Path) -> set[str]:
 
 # 验证规划文档定义的四个主要分层包均真实存在。
 def test_primary_layer_packages_exist() -> None:
-    missing_layers = [name for name in _PRIMARY_LAYERS if not _LAYER_ROOTS[name].is_dir()]
+    missing_layers = [
+        str(path.relative_to(_PROJECT_ROOT)) for path in _LAYER_ROOTS.values() if not path.is_dir()
+    ]
 
     assert missing_layers == []
 

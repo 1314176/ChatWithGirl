@@ -11,9 +11,9 @@ from uuid import UUID
 
 import pytest
 
-from chatmate_api.domain.contacts.entities import RelationshipStage
-from chatmate_api.domain.contacts.relationships import RelationshipSnapshot
-from chatmate_api.shared.errors import ValidationError
+from chatwithgirl_api.domain.contacts.entities import RelationshipStage
+from chatwithgirl_api.domain.contacts.relationships import RelationshipSnapshot
+from chatwithgirl_api.shared.errors import ValidationError
 
 _CONTACT_ID = UUID("12345678-1234-5678-1234-567812345678")
 _SNAPSHOT_ID = UUID("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee")

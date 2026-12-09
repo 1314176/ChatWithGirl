@@ -1,6 +1,6 @@
 app:
   environment: development
-  data_dir: "E:/ChatMateData"
+  data_dir: "E:/ChatWithGirlData"
   log_level: INFO
 
 llm:

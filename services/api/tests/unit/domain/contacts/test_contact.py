@@ -10,8 +10,8 @@ from uuid import UUID
 
 import pytest
 
-from chatmate_api.domain.contacts.entities import Contact, RelationshipStage
-from chatmate_api.shared.errors import ConflictError, ValidationError
+from chatwithgirl_api.domain.contacts.entities import Contact, RelationshipStage
+from chatwithgirl_api.shared.errors import ConflictError, ValidationError
 
 _CONTACT_ID = UUID("12345678-1234-5678-1234-567812345678")
 _CREATED_AT = datetime(2026, 8, 17, 12, 0, tzinfo=UTC)

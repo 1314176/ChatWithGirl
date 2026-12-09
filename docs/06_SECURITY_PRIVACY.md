@@ -1,4 +1,4 @@
-# ChatMate 安全与隐私设计 v2.0
+# ChatWithGirl 安全与隐私设计 v2.0
 
 ## 1. 数据分类
 

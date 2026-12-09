@@ -10,7 +10,7 @@ import json
 import logging
 from pathlib import Path
 
-from chatmate_api.infrastructure.logging import SafeJsonFormatter, configure_logging
+from chatwithgirl_api.infrastructure.logging import SafeJsonFormatter, configure_logging
 
 
 # 验证结构化日志拒绝自由文本并仅输出白名单字段。
@@ -18,7 +18,7 @@ def test_safe_json_formatter_rejects_unstructured_message() -> None:
     output = io.StringIO()
     handler = logging.StreamHandler(output)
     handler.setFormatter(SafeJsonFormatter(app_version="0.1.0", schema_revision="base"))
-    logger = logging.getLogger("chatmate.tests.safe_logging")
+    logger = logging.getLogger("chatwithgirl.tests.safe_logging")
     logger.handlers = [handler]
     logger.setLevel(logging.INFO)
     logger.propagate = False
@@ -53,7 +53,7 @@ def test_configure_logging_writes_json_log_file(tmp_path: Path) -> None:
         for handler in logger.handlers:
             handler.flush()
 
-        payload = json.loads((tmp_path / "chatmate.log").read_text(encoding="utf-8"))
+        payload = json.loads((tmp_path / "chatwithgirl.log").read_text(encoding="utf-8"))
         assert payload["event"] == "application.started"
         assert payload["trace_id"] == "trace-2"
     finally:

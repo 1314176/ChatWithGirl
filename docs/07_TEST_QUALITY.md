@@ -1,4 +1,4 @@
-# ChatMate 测试与质量工程 v2.0
+# ChatWithGirl 测试与质量工程 v2.0
 
 ## 1. 测试金字塔
 

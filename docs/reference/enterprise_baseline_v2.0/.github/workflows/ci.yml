@@ -22,4 +22,4 @@ jobs:
       - name: MyPy
         run: mypy src
       - name: Tests
-        run: pytest --cov=src/chatmate --cov-report=term-missing --cov-fail-under=75
+        run: pytest --cov=src/chatwithgirl --cov-report=term-missing --cov-fail-under=75

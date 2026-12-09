@@ -1,4 +1,4 @@
-# ChatMate 企业级开发总基准 v2.0
+# ChatWithGirl 企业级开发总基准 v2.0
 
 ## Architecture
 
@@ -22,7 +22,7 @@
 - keyring
 - tenacity
 - pytest / pytest-asyncio / pytest-cov
--  ChatMate/|-- .github/|-- config/|-- docs/|-- migrations/|-- packaging/|-- prompts/|-- scripts/|-- src/|   `-- chatmate/`-- tests/text
+-  ChatWithGirl/|-- .github/|-- config/|-- docs/|-- migrations/|-- packaging/|-- prompts/|-- scripts/|-- src/|   `-- chatwithgirl/`-- tests/text
 
 ## Hard Rules
 
@@ -44,6 +44,6 @@
 
 ## Project Root
 
-推荐：`E:\Projects\ChatMate`
+推荐：`E:\Projects\ChatWithGirl`
 
 运行数据与项目源码分离；应用支持用户自定义数据目录。

@@ -1,4 +1,4 @@
-# ChatMate Prompt Architecture v2.0
+# ChatWithGirl Prompt Architecture v2.0
 
 ## 1. Prompt 不是字符串常量
 
@@ -106,7 +106,7 @@ System Core 规定：
 示例：
 
 ```yaml
-release: chatmate-prompt-2.0.0
+release: chatwithgirl-prompt-2.0.0
 components:
   system_core: 2.0.0
   safety_policy: 1.1.0

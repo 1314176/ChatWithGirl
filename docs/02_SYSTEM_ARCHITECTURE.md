@@ -1,4 +1,4 @@
-# ChatMate 系统架构设计 v2.0
+# ChatWithGirl 系统架构设计 v2.0
 
 ## 1. 架构风格
 
@@ -80,10 +80,10 @@
 ## 4. 推荐源码目录
 
 ```text
-ChatMate/
+ChatWithGirl/
 ├─ apps/
 │  ├─ desktop/
-│  │  ├─ src/chatmate_desktop/
+│  │  ├─ src/chatwithgirl_desktop/
 │  │  │  └─ presentation/
 │  │  └─ tests/
 │  └─ android/
@@ -91,11 +91,12 @@ ChatMate/
 │  └─ api/
 │     ├─ config/
 │     ├─ migrations/
-│     ├─ src/chatmate_api/
+│     ├─ src/chatwithgirl_api/
 │     │  ├─ application/
 │     │  ├─ bootstrap/
 │     │  ├─ domain/
 │     │  ├─ infrastructure/
+│     │  ├─ presentation/
 │     │  └─ shared/
 │     └─ tests/
 ├─ contracts/
@@ -107,7 +108,7 @@ ChatMate/
 └─ packaging/
 ```
 
-Windows 与 Android 客户端只通过 OpenAPI 契约调用 Backend，不直接导入 `chatmate_api` 内部实现；核心业务、Prompt 编排、Provider 和持久化能力统一放在 `services/api`。
+Windows 与 Android 客户端只通过 OpenAPI 契约调用 Backend，不直接导入 `chatwithgirl_api` 内部实现；核心业务、Prompt 编排、Provider 和持久化能力统一放在 `services/api`。
 
 ## 5. 核心 Port 接口
 

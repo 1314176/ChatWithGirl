@@ -5,9 +5,9 @@
 # @Software: Codex
 
 
-import chatmate_desktop
+import chatwithgirl_desktop
 
 
 # 验证桌面端顶层包可以被测试环境正常导入。
 def test_desktop_package_can_be_imported() -> None:
-    assert chatmate_desktop.__name__ == "chatmate_desktop"
+    assert chatwithgirl_desktop.__name__ == "chatwithgirl_desktop"

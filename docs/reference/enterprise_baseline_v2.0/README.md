@@ -1,6 +1,6 @@
-# ChatMate Enterprise Baseline v2.0
+# ChatWithGirl Enterprise Baseline v2.0
 
-ChatMate 是一款 Windows 桌面端“聊天回复副驾”。它基于用户自己的真实聊天风格、联系人独立上下文、关系阶段和历史反馈，通过可替换 LLM Provider 生成自然、可直接发送的候选回复。
+ChatWithGirl 是一款 Windows 桌面端“聊天回复副驾”。它基于用户自己的真实聊天风格、联系人独立上下文、关系阶段和历史反馈，通过可替换 LLM Provider 生成自然、可直接发送的候选回复。
 
 本基准将原型级项目升级为可上线、可测试、可发布、可审计、可持续演进的企业级模块化单体工程，并兼顾软件开发岗位作品集展示价值。
 
@@ -43,10 +43,10 @@ Domain 不依赖 PySide6、SQLAlchemy、DeepSeek SDK、SQLite、HTTP 客户端�
 ## 推荐工程目录
 
 ```text
-ChatMate/
+ChatWithGirl/
 ├─ pyproject.toml
 ├─ README.md
-├─ src/chatmate/
+├─ src/chatwithgirl/
 │  ├─ bootstrap/
 │  ├─ presentation/
 │  ├─ application/

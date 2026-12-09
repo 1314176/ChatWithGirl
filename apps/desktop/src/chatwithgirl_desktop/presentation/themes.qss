@@ -1,0 +1,475 @@
+/*
+ * @Time: 2026/08/19 11:17
+ * @Author: MrWu
+ * @File: themes.qss
+ * @Software: Codex
+ */
+
+/* ChatWithGirl 桌面端主题样式：所有主题外观统一在此文件维护。 */
+
+/* 通用布局与控件形态 */
+QMainWindow QWidget {
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+QFrame#topBar {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+QLabel#appTitle {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+QLabel#backendStatus {
+    background-color: transparent;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+QLabel#promptVersion {
+    font-size: 12px;
+    margin-left: 15px;
+}
+
+QLabel#themeLabel,
+QLabel#stageLabel {
+    font-size: 12px;
+}
+
+QPushButton#privacyButton {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+QComboBox#themeSelector {
+    min-width: 88px;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+QComboBox#themeSelector::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QFrame#contactSidebar {
+    border-right-width: 1px;
+    border-right-style: solid;
+}
+
+QLineEdit#searchInput {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 12px;
+    padding: 7px 12px;
+}
+
+QListWidget#contactList {
+    background-color: transparent;
+    border: none;
+}
+
+QListWidget#contactList::item {
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+}
+
+QFrame#stageGroup {
+    border-radius: 16px;
+    padding: 8px;
+}
+
+QComboBox#stageCombo {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+    padding: 5px;
+    font-size: 12px;
+}
+
+QFrame#chatPanel {
+    border: none;
+}
+
+QLabel#chatHeader {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+QTextEdit#chatHistory {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 16px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+QLabel#contextLabel {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+QTextEdit#contextInput {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 13px;
+}
+
+QPushButton[buttonRole="secondary"] {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+QPushButton[buttonRole="primary"] {
+    border: none;
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+QFrame#aiPanel {
+    border-left-width: 1px;
+    border-left-style: solid;
+}
+
+QPushButton#generateButton {
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QFrame#analysisCard {
+    border-radius: 16px;
+    padding: 10px;
+}
+
+QLabel#analysisTitle,
+QLabel#candidateTitle {
+    font-weight: bold;
+    font-size: 12px;
+}
+
+QLabel#candidateTitle {
+    font-size: 13px;
+}
+
+QLabel#analysisDetail {
+    font-size: 12px;
+}
+
+QScrollArea#candidatesScroll {
+    background-color: transparent;
+    border: none;
+}
+
+QWidget#candidatesContainer {
+    background-color: transparent;
+}
+
+QFrame#candidateCard {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 16px;
+    padding: 12px;
+}
+
+QLabel#candidateScore {
+    border: none;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+QTextEdit#candidateText {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+    padding: 6px;
+    font-size: 13px;
+}
+
+QDialog#privacyDialog QLabel#privacyInfo {
+    font-weight: bold;
+}
+
+QTextEdit#privacyPreview {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 12px;
+    font-family: monospace;
+}
+
+QPushButton#privacyClose {
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    padding: 7px;
+}
+
+QScrollBar:vertical {
+    width: 8px;
+}
+
+QScrollBar::handle:vertical {
+    border-radius: 4px;
+}
+
+/* 深色主题 */
+QMainWindow[theme="dark"],
+QMainWindow[theme="dark"] QFrame#chatPanel {
+    background-color: #181825;
+}
+
+QMainWindow[theme="dark"] QWidget {
+    color: #CDD6F4;
+}
+
+QMainWindow[theme="dark"] QFrame#topBar,
+QMainWindow[theme="dark"] QFrame#contactSidebar,
+QMainWindow[theme="dark"] QFrame#aiPanel,
+QMainWindow[theme="dark"] QDialog#privacyDialog {
+    background-color: #1E1E2E;
+    border-color: #45475A;
+}
+
+QMainWindow[theme="dark"] QLabel#appTitle,
+QMainWindow[theme="dark"] QLabel#chatHeader,
+QMainWindow[theme="dark"] QLabel#analysisTitle,
+QMainWindow[theme="dark"] QLabel#candidateTitle,
+QMainWindow[theme="dark"] QLabel#privacyInfo {
+    color: #89B4FA;
+}
+
+QMainWindow[theme="dark"] QLabel#backendStatus {
+    background-color: transparent;
+    color: #A6E3A1;
+}
+
+QMainWindow[theme="dark"] QLabel#promptVersion,
+QMainWindow[theme="dark"] QLabel#themeLabel,
+QMainWindow[theme="dark"] QLabel#stageLabel,
+QMainWindow[theme="dark"] QLabel#contextLabel {
+    color: #A6ADC8;
+}
+
+QMainWindow[theme="dark"] QLineEdit#searchInput,
+QMainWindow[theme="dark"] QComboBox#themeSelector,
+QMainWindow[theme="dark"] QComboBox#stageCombo,
+QMainWindow[theme="dark"] QTextEdit#chatHistory,
+QMainWindow[theme="dark"] QTextEdit#contextInput,
+QMainWindow[theme="dark"] QTextEdit#candidateText,
+QMainWindow[theme="dark"] QTextEdit#privacyPreview,
+QMainWindow[theme="dark"] QFrame#stageGroup,
+QMainWindow[theme="dark"] QFrame#analysisCard,
+QMainWindow[theme="dark"] QFrame#candidateCard {
+    background-color: #242436;
+    color: #CDD6F4;
+    border-color: #45475A;
+}
+
+QMainWindow[theme="dark"] QListWidget#contactList::item {
+    background-color: #242436;
+    color: #CDD6F4;
+}
+
+QMainWindow[theme="dark"] QListWidget#contactList::item:selected {
+    background-color: #89B4FA;
+    color: #181825;
+}
+
+QMainWindow[theme="dark"] QPushButton#privacyButton,
+QMainWindow[theme="dark"] QPushButton[buttonRole="secondary"] {
+    background-color: #313244;
+    color: #CDD6F4;
+    border-color: #45475A;
+}
+
+QMainWindow[theme="dark"] QPushButton#privacyButton:hover,
+QMainWindow[theme="dark"] QPushButton[buttonRole="secondary"]:hover,
+QMainWindow[theme="dark"] QFrame#candidateCard:hover {
+    background-color: #45475A;
+    border-color: #89B4FA;
+}
+
+QMainWindow[theme="dark"] QPushButton#generateButton,
+QMainWindow[theme="dark"] QPushButton#privacyClose,
+QMainWindow[theme="dark"] QPushButton[buttonRole="primary"] {
+    background-color: #89B4FA;
+    color: #181825;
+}
+
+QMainWindow[theme="dark"] QPushButton#generateButton:hover,
+QMainWindow[theme="dark"] QPushButton#privacyClose:hover,
+QMainWindow[theme="dark"] QPushButton[buttonRole="primary"]:hover {
+    background-color: #74C7EC;
+}
+
+QMainWindow[theme="dark"] QLabel#candidateScore[scoreLevel="success"] {
+    background-color: #A6E3A1;
+    color: #181825;
+}
+
+QMainWindow[theme="dark"] QLabel#candidateScore[scoreLevel="warning"] {
+    background-color: #F9E2AF;
+    color: #181825;
+}
+
+QMainWindow[theme="dark"] QComboBox QAbstractItemView {
+    background-color: #242436;
+    color: #CDD6F4;
+    selection-background-color: #89B4FA;
+    selection-color: #181825;
+}
+
+QMainWindow[theme="dark"] QSplitter::handle {
+    background-color: #45475A;
+}
+
+QMainWindow[theme="dark"] QScrollBar:vertical {
+    background-color: #181825;
+}
+
+QMainWindow[theme="dark"] QScrollBar::handle:vertical {
+    background-color: #89B4FA;
+}
+
+/* 温暖主题 */
+QMainWindow[theme="warm"],
+QMainWindow[theme="warm"] QFrame#chatPanel {
+    background-color: #FAF8F8;
+}
+
+QMainWindow[theme="warm"] QWidget {
+    color: #332C2E;
+}
+
+QMainWindow[theme="warm"] QFrame#topBar,
+QMainWindow[theme="warm"] QFrame#contactSidebar,
+QMainWindow[theme="warm"] QFrame#aiPanel,
+QMainWindow[theme="warm"] QDialog#privacyDialog {
+    background-color: #FFF5F6;
+    border-color: #F0E6E8;
+}
+
+QMainWindow[theme="warm"] QLabel#appTitle,
+QMainWindow[theme="warm"] QLabel#chatHeader,
+QMainWindow[theme="warm"] QLabel#analysisTitle,
+QMainWindow[theme="warm"] QLabel#candidateTitle,
+QMainWindow[theme="warm"] QLabel#privacyInfo {
+    color: #A93458;
+}
+
+QMainWindow[theme="warm"] QLabel#backendStatus {
+    background-color: transparent;
+    color: #2F745B;
+}
+
+QMainWindow[theme="warm"] QLabel#promptVersion,
+QMainWindow[theme="warm"] QLabel#themeLabel,
+QMainWindow[theme="warm"] QLabel#stageLabel,
+QMainWindow[theme="warm"] QLabel#contextLabel {
+    color: #65575B;
+}
+
+QMainWindow[theme="warm"] QLineEdit#searchInput,
+QMainWindow[theme="warm"] QComboBox#themeSelector,
+QMainWindow[theme="warm"] QComboBox#stageCombo,
+QMainWindow[theme="warm"] QTextEdit#chatHistory,
+QMainWindow[theme="warm"] QTextEdit#contextInput,
+QMainWindow[theme="warm"] QTextEdit#privacyPreview,
+QMainWindow[theme="warm"] QFrame#stageGroup,
+QMainWindow[theme="warm"] QFrame#analysisCard,
+QMainWindow[theme="warm"] QFrame#candidateCard {
+    background-color: #FFFFFF;
+    color: #332C2E;
+    border-color: #F0E6E8;
+}
+
+QMainWindow[theme="warm"] QTextEdit#candidateText {
+    background-color: #FAF8F8;
+    color: #332C2E;
+    border-color: #F0E6E8;
+}
+
+QMainWindow[theme="warm"] QListWidget#contactList::item {
+    background-color: #FFFFFF;
+    color: #332C2E;
+}
+
+QMainWindow[theme="warm"] QListWidget#contactList::item:selected {
+    background-color: #FF7B9C;
+    color: #332C2E;
+}
+
+QMainWindow[theme="warm"] QPushButton#privacyButton,
+QMainWindow[theme="warm"] QPushButton[buttonRole="secondary"] {
+    background-color: #FFF0F3;
+    color: #332C2E;
+    border-color: #F0E6E8;
+}
+
+QMainWindow[theme="warm"] QPushButton#privacyButton:hover,
+QMainWindow[theme="warm"] QPushButton[buttonRole="secondary"]:hover,
+QMainWindow[theme="warm"] QFrame#candidateCard:hover {
+    background-color: #FFF0F3;
+    border-color: #FF7B9C;
+}
+
+QMainWindow[theme="warm"] QPushButton#generateButton,
+QMainWindow[theme="warm"] QPushButton#privacyClose,
+QMainWindow[theme="warm"] QPushButton[buttonRole="primary"] {
+    background-color: #FF7B9C;
+    color: #332C2E;
+}
+
+QMainWindow[theme="warm"] QPushButton#generateButton:hover,
+QMainWindow[theme="warm"] QPushButton#privacyClose:hover,
+QMainWindow[theme="warm"] QPushButton[buttonRole="primary"]:hover {
+    background-color: #FF6289;
+}
+
+QMainWindow[theme="warm"] QLabel#candidateScore[scoreLevel="success"] {
+    background-color: #B5EAD7;
+    color: #332C2E;
+}
+
+QMainWindow[theme="warm"] QLabel#candidateScore[scoreLevel="warning"] {
+    background-color: #FFFFB5;
+    color: #332C2E;
+}
+
+QMainWindow[theme="warm"] QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #332C2E;
+    selection-background-color: #FF7B9C;
+    selection-color: #332C2E;
+}
+
+QMainWindow[theme="warm"] QSplitter::handle {
+    background-color: #F0E6E8;
+}
+
+QMainWindow[theme="warm"] QScrollBar:vertical {
+    background-color: #FAF8F8;
+}
+
+QMainWindow[theme="warm"] QScrollBar::handle:vertical {
+    background-color: #FFB3BA;
+}

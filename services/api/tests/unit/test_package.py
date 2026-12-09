@@ -5,9 +5,9 @@
 # @Software: PyCharm
 
 
-import chatmate_api
+import chatwithgirl_api
 
 
 # 验证顶层包可以被测试环境正常导入。
 def test_package_can_be_imported() -> None:
-    assert chatmate_api.__name__ == "chatmate_api"
+    assert chatwithgirl_api.__name__ == "chatwithgirl_api"

@@ -7,8 +7,8 @@
 
 import pytest
 
-from chatmate_api.bootstrap.config import load_settings
-from chatmate_api.shared.errors import ConfigurationError
+from chatwithgirl_api.bootstrap.config import load_settings
+from chatwithgirl_api.shared.errors import ConfigurationError
 
 
 # 验证配置源严格按照约定优先级覆盖。
@@ -20,8 +20,8 @@ def test_load_settings_uses_expected_source_precedence() -> None:
         },
         user_values={"llm": {"max_concurrency": 4}},
         environ={
-            "CHATMATE_LLM_MAX_CONCURRENCY": "5",
-            "CHATMATE_PRIVACY_REDACT_BEFORE_API": "false",
+            "CHATWITHGIRL_LLM_MAX_CONCURRENCY": "5",
+            "CHATWITHGIRL_PRIVACY_REDACT_BEFORE_API": "false",
         },
         overrides={"llm": {"max_concurrency": 6}},
     )
@@ -42,7 +42,7 @@ def test_default_settings_do_not_contain_secret() -> None:
 # 验证不合法的整数配置会返回稳定配置错误。
 def test_load_settings_rejects_invalid_integer() -> None:
     with pytest.raises(ConfigurationError) as error_info:
-        load_settings(environ={"CHATMATE_LLM_MAX_RETRIES": "many"})
+        load_settings(environ={"CHATWITHGIRL_LLM_MAX_RETRIES": "many"})
 
     assert error_info.value.error_code == "configuration.invalid"
 
