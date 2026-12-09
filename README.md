@@ -2,7 +2,7 @@
 
 ChatWithGirl 是一个面向 Windows 桌面端、Android 客户端和 Backend API 的聊天回复辅助项目。仓库采用多端单仓结构，客户端围绕统一 API 契约演进，核心业务集中在 Backend。
 
-当前开发版本为 `0.0.6`。开发版本从 `0.0.1` 开始，每次交付将第三段数字加一，并添加对应的变更记录。最新版本与历次更新见 [开发版本记录](CHANGELOG.md)。
+当前开发版本为 `0.0.7`。开发版本从 `0.0.1` 开始，每次交付将第三段数字加一，并添加对应的变更记录。最新版本与历次更新见 [开发版本记录](CHANGELOG.md)。
 
 ## 当前状态
 
@@ -55,7 +55,7 @@ ChatWithGirl/
 
 ## 启动 Backend
 
-首次安装或更新本地可编辑安装时，在项目根目录执行 `.\.venv\Scripts\python.exe -m pip install --no-deps --editable .`。
+首次安装或更新本地可编辑安装时，在项目根目录执行 `.\.venv\Scripts\python.exe -m pip install --editable .`，一并安装运行依赖。
 
 首次启动或数据库版本变化后，先执行迁移：
 
